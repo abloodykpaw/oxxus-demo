@@ -429,6 +429,14 @@ function Login({
             <button className="primary" disabled={busy}>
               {busy ? tr("Procesando…", "Processing…") : tr("Entrar al sistema", "Sign in")}
             </button>
+            {isNeonDemo ? (
+              <p className="demo-login-hint">
+                {tr(
+                  "Demo pública: email y clave ya vienen precargados. Solo pulsa Entrar al sistema.",
+                  "Public demo: email and password are prefilled. Just click Sign in.",
+                )}
+              </p>
+            ) : null}
           </form>
         ) : (
           <form onSubmit={sendPasswordLink}>
